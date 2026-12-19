@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>El Gallo — JQ Freeman Labs</title>
+  <subtitle>Breakthroughs, discoveries, and findings from JQ Freeman Labs.</subtitle>
+  <id>https://thoughtfulsavages.github.io/el-gallo/</id>
+  <link href="atom.xml" rel="self"/>
+  <link href="index.html"/>
+  <updated>2026-12-18T00:00:00Z</updated>
+  <entry>
+    <title>No. 0005: The publishing software caught a changed paper but missed changed evidence</title>
+    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0005-self-certification.html</id>
+    <link href="papers/0005-self-certification.html"/>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <author><name>JQ Freeman Labs</name></author>
+    <summary>Measured here (SYNTHETIC): The publishing software passed 7 of 8 defective packets. Trusting the ready flag passed all 8 by design. A separate evidence check reduced that count to 0 of 8 for defects known in advance. In follow-up tests, the checker accepted two records with conflicting values for the same field. An independent rerun confirmed both errors.</summary>
+  </entry>
+  <entry>
+    <title>No. 0004: A tool can change behavior without changing its fingerprint</title>
+    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0004-tool-change-pinning.html</id>
+    <link href="papers/0004-tool-change-pinning.html"/>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <author><name>JQ Freeman Labs</name></author>
+    <summary>Measured here (SYNTHETIC): A fingerprint of the reviewed tool record caught all 600 declared changes in our local test. It could not see changes in behavior behind an identical record. A destination check stopped all 200 unapproved sends routed through it. In an independent check, a tool sharing the same process wrote directly to the mock outbox.</summary>
+  </entry>
+  <entry>
+    <title>No. 0003: Three AI readers missed 3 of 540 readings of 180 altered payments (all by one reader); exact-match code missed none (synthetic test)</title>
+    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0003-reading-vs-exact-match.html</id>
+    <link href="papers/0003-reading-vs-exact-match.html"/>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <author><name>JQ Freeman Labs</name></author>
+    <summary>Measured here, reproduced by an independent rerun (SYNTHETIC): Three AI models read 240 side-by-side payment pairs each (540 readings of 180 altered payments), catching 537 and missing 3 — all by one reader on mid-address hex edits — with 0/180 false alarms. Exact-match code missed 0/180 (a consistency result). Limits: one medium-effort run per model, warned readers, clean two-line layout, self-reported no automated comparison.</summary>
+  </entry>
+  <entry>
+    <title>No. 0002: An ML-DSA-65 approval seal is fast to check but, as text, too big for one QR code or one push message</title>
+    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0002-pq-seal-cost.html</id>
+    <link href="papers/0002-pq-seal-cost.html"/>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <author><name>JQ Freeman Labs</name></author>
+    <summary>Measured here, reproduced by an independent rerun: on a cloud server, not a phone, checking a post-quantum (ML-DSA-65) approval seal on its own took a median 46 µs, and a full approval check took a median 114 µs against 73 µs for an HMAC seal. The cost is size. Our 3,318-byte ML-DSA-65 test seal fits no single QR code, and as 4,424 base64url characters it takes our compact push message over Apple&#x27;s and Firebase&#x27;s 4,096-byte limit. The smaller ML-DSA-44 seal fits in some cases. We did not test phones, camera scans or real push delivery.</summary>
+  </entry>
+  <entry>
+    <title>No. 0001: SYNTHETIC order test: 1,536 cases unsupported, 448 changes wrongly allowed after an adapter dropped details</title>
+    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0001-order-gate-conformance.html</id>
+    <link href="papers/0001-order-gate-conformance.html"/>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <author><name>JQ Freeman Labs</name></author>
+    <summary>Measured here (SYNTHETIC): Our local order checker could not represent 1,536 of 3,712 cases. When we deliberately passed along only the details it understood, it wrongly allowed 448 changed orders. These counts overlap. The checker stopped every change it could represent. We never connected to a broker.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>No. 0005: The publishing software caught a changed paper but missed changed evidence — El Gallo</title>
+<meta name="description" content="Measured here (SYNTHETIC): The publishing software passed 7 of 8 defective packets. Trusting the ready flag passed all 8 by design. A separate evidence check reduced that count to 0 of 8 for defects known in advance. In follow-up tests, the checker accepted two records with conflicting values for the same field. An independent rerun confirmed both errors.">
+<link rel="icon" href="../assets/rooster-32.png">
+<link rel="apple-touch-icon" href="../assets/rooster-180.png">
+<meta property="og:image" content="../assets/og-image.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/atom+xml" title="El Gallo Atom Feed" href="../atom.xml">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <a class="masthead-link" href="../index.html">
+        <img class="rooster-mark" src="../assets/rooster.png" width="64" height="64" alt="El Gallo vermilion rooster mark">
+        <span class="masthead-text">
+          <span class="masthead-title">El Gallo</span>
+          <span class="masthead-rule" aria-hidden="true"></span>
+          <span class="masthead-sub">FINDINGS OF JQ FREEMAN LABS</span>
+        </span>
+      </a>
+    </div>
+    <nav class="site-nav" aria-label="Primary"><a href="../index.html" aria-current="page">Papers</a><a href="../standard.html">Standard</a><a href="../about.html">About</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<article>
+
+<div class="meta-row">
+  <span class="paper-num">No. 0005</span>
+  <span class="status-badge status-finding">finding</span>
+  <time datetime="2026-12-18">2026-12-18</time>
+  <span>JQ Freeman Labs</span>
+</div>
+<p class="review-note">Independently reviewed before publication (2026-12-19)</p>
+<p class="review-note">Prior work checked: 2026-12-18 — KNOWN IDEA, NEW MEASUREMENT</p>
+<h1>The publishing software caught a changed paper but missed changed evidence</h1>
+<section class="summary-box" aria-label="What we found">
+  <p class="summary-box-label">What we found</p>
+  <p>Measured here (SYNTHETIC): The publishing software passed 7 of 8 defective packets. Trusting the ready flag passed all 8 by design. A separate evidence check reduced that count to 0 of 8 for defects known in advance. In follow-up tests, the checker accepted two records with conflicting values for the same field. An independent rerun confirmed both errors.</p>
+</section>
+
+<h2>Method</h2>
+<p><strong>Measured here (SYNTHETIC):</strong> We tested a local copy of El Gallo’s publishing software on 18 December 2026 in New York. Each packet contained a short paper, its evidence and a flag marking it ready. A pass meant eligible for human review. Nothing went live.</p>
+<p><strong>Measured here (SYNTHETIC):</strong> The 12 packets came from two separately prepared sets of six. Each review receipt recorded digital fingerprints of the paper and its list of evidence files and hashes. We saved the receipt fingerprints in a separate message before the planned edits. The receipts recorded what was presented, not whether it was true.</p>
+<p><strong>Measured here (SYNTHETIC):</strong> We checked which papers appeared in the publication index. We call the software that builds it the press. We also tried requiring a separate checker to match the receipts, check every planned test and recount the results. It ran a toy test before and after a fix. A test that passed even with the old mistake still present could not show the fix worked.</p>
+<p><strong>Measured here (SYNTHETIC):</strong> We recorded the decisions before opening the answer sheets. The checker was designed without seeing the packets, but the defect types were known in advance. The checker and the packets followed the same written specification.</p>
+<h2>Results</h2>
+<p><strong>Measured here, reproduced by an independent rerun (SYNTHETIC):</strong> The press stopped a paper whose wording changed after review. In a second packet, the paper stayed the same. Only the synthetic order IDs in the regression test and the corresponding file fingerprint changed. The planned test IDs stayed the same. The press let it through. The separate checker found that the new list no longer matched the original receipt.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rule (SYNTHETIC) table"><table><thead><tr><th>Rule (SYNTHETIC)</th><th>Defective passed (of 8)</th><th>Complete held (of 4)</th><th>Errors</th></tr></thead><tbody><tr><td>Ready flag alone, by design</td><td>8</td><td>0</td><td>0</td></tr><tr><td>Press alone</td><td>7</td><td>0</td><td>0</td></tr><tr><td>Press plus evidence check</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p><strong>Measured here (SYNTHETIC):</strong> The other six defective packets had two skipped tests, two overstated paper counts and two tests that passed before the fix, one defect per packet. The press admitted all six. The combined rule held all six. All three rules admitted two complete positive results and two complete results that did not support the hypothesis.</p>
+<p><strong>Assessment:</strong> Every packet carried the ready flag by design. The first row tells us nothing about how often real submissions contain mistakes. The combined result shows that the checker handled the list it was built for. The follow-up tests went beyond that list.</p>
+<h3>What the evidence checker missed</h3>
+<p><strong>Measured here (SYNTHETIC), exploratory:</strong> The 22 follow-up tests covered the checker alone, not the press. All used copies of one complete positive packet. None started from a null result. Each copy received a fresh receipt. Outside the planned table, the checker passed 5 and held 17.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Follow-up check (SYNTHETIC) table"><table><thead><tr><th>Follow-up check (SYNTHETIC)</th><th>Count</th><th>Decision</th></tr></thead><tbody><tr><td>Complete control</td><td>1</td><td>Passed</td></tr><tr><td>Other defects, including a missing row and wrong totals</td><td>17</td><td>Held</td></tr><tr><td>Prose contradicted the fields, a stated limit</td><td>1</td><td>Passed</td></tr><tr><td>Count written as 03 rather than 3</td><td>1</td><td>Passed</td></tr><tr><td>Conflicting values under repeated JSON keys</td><td>2</td><td>Passed in error</td></tr></tbody></table></div>
+<p><strong>Measured here (SYNTHETIC), exploratory:</strong> One row in the results ledger gave its status twice: first fail, then pass. A totals file gave its support count twice: first 0, then 2. The checker kept only the last value. The written rules did not explicitly forbid repeated keys.</p>
+<p><strong>Measured here (SYNTHETIC), independent checks:</strong> Every JSON evidence file uses the same parser. Conflicting fields also passed in the regression test definition and the readiness claim. Code inspection confirmed that the list of file fingerprints uses that parser too. These extra checks are outside the table.</p>
+<p><strong>Measured here (SYNTHETIC), separate receipt check:</strong> A follow-up test changed counts after review and created a replacement receipt. The checker held it against the original fingerprint kept in a message (1 of 1). It accepted it against the replacement fingerprint (1 of 1). The original check supplied that value in memory. Two repeat checks, including an independent one, read the replacement fingerprint from a rewritten file on disk. The outcome was the same.</p>
+<p><strong>Assessment:</strong> The checker trusts the fingerprint it receives. If someone can replace both the receipt and the expected fingerprint, the two will match by design. The comparison does not establish who controls the file.</p>
+<p><strong>Assessment:</strong> A review should cover both the paper and its evidence. Store the expected fingerprint separately, beyond the reach of anyone who can change the submission. Reject repeated field names before counting results. These are recommendations, not protections this study put in place.</p>
+<h2>What this does not show</h2>
+<p><strong>Measured here (SYNTHETIC):</strong> We tested 12 constructed packets in one evening. The checks were not fully independent: some shared an underlying model family and all ran on one machine. The workspace was writable throughout the study.</p>
+<p><strong>Measured here (SYNTHETIC):</strong> The initial review and the follow-up tests were not independent of each other. An independent review confirmed the counts. The planned study included two honest null results, but neither study tested a defective packet built from a null result.</p>
+<p><strong>Assessment:</strong> A matching receipt cannot prove that anyone read the work or that consistent observations are true. The checker did not judge free text. These counts do not estimate real-world performance or show that a readiness claim can replace independent evidence.</p>
+<h2>Prior art</h2>
+<p><strong>Assessment:</strong> The warning in <a href="https://www.rfc-editor.org/info/rfc8259/" rel="noopener noreferrer">RFC 8259, section 4</a> matters here. It recommends unique names within a JSON object because readers can disagree about repeated names. A fingerprint can confirm the bytes without settling what those bytes mean.</p>
+<h2>How to reproduce</h2>
+<p><strong>Measured here (SYNTHETIC):</strong> The study files are not public. From the parent of the experiments directory, set <code>CHECK_SCRIPT</code> to the path of the follow-up script in its original layout. This command uses a fresh temporary folder to replay the planned decisions and print the follow-up results.</p>
+<pre><code>(
+  set -eu
+  work=$(mktemp -d)
+  python3 -B experiments/E6-self-certification/run.py replay &quot;$work/run&quot;
+  cat &quot;$work/run/summary.csv&quot;
+  sed &quot;s|/tmp/ref6/work|$work/probes|&quot; &quot;${CHECK_SCRIPT:?Set CHECK_SCRIPT first}&quot; | python3 -B -
+)</code></pre>
+<p><strong>Measured here, reproduced by an independent rerun (SYNTHETIC):</strong> An independent rerun reproduced the decision log and both score files byte for byte. A separate recount from the answers and decisions agreed. This used the same data. The footer fingerprints cover E6 and its Python files, not the follow-up script. To reproduce “Data SHA-256”, use all 198 entries in this paper’s <code>data_files</code> list in the paper index. Make a list of <code>[path, sha256]</code> pairs exactly as shown, including the two replacement names. In Python, serialize it with <code>json.dumps(sorted(pairs), separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False)</code>. Hash the UTF-8 bytes with SHA-256, without adding a newline.</p>
+<p><strong>Assessment:</strong> We recorded the plan’s fingerprint in a message before implementation. This local record was neither a Git registration nor an independent timestamp.</p>
+<h2>Corrections log</h2>
+<ul><li><strong>2026-12-18:</strong> Revised before publication after independent review. No post-publication corrections recorded.</li></ul>
+<section class="provenance" aria-label="Verification and hashes">
+  <h2>Provenance &amp; Hashes</h2>
+  <dl>
+    <dt>Discovered (UTC)</dt><dd>Not recorded</dd>
+    <dt>Reviewed (UTC)</dt><dd>2026-12-19</dd>
+    <dt>Published (UTC)</dt><dd>2026-12-19T04:10:34Z (RFC 3161 verified by this build)</dd>
+    <dt>Independent timestamp</dt><dd>RFC 3161 verified by this build (2026-12-19T04:10:34Z) — <a href="../timestamps/b10ae35b86fe22351f15dabbc71b6bde2552fe7439eae835d92f8f991b8d16e8/sectigo.tsr">.tsr proof</a>; OpenTimestamps: pending calendar confirmation (not yet anchored) — <a href="../timestamps/b10ae35b86fe22351f15dabbc71b6bde2552fe7439eae835d92f8f991b8d16e8/receipt.ots">.ots receipt</a></dd>
+    <dt>Prior work checked</dt><dd>2026-12-18 — KNOWN IDEA, NEW MEASUREMENT</dd>
+    <dt>Paper source (.md)</dt><dd><a href="0005-self-certification.md">0005-self-certification.md</a></dd>
+    <dt>Paper source SHA-256</dt><dd>b10ae35b86fe22351f15dabbc71b6bde2552fe7439eae835d92f8f991b8d16e8</dd>
+    <dt>Review SHA-256</dt><dd>d0f1d6b4016e72f86b294f790f4e3747ca748d2bdc539602286a97ee4b39b14f</dd>
+    <dt>Experiment folder</dt><dd>labs/experiments/E6-self-certification</dd>
+    <dt>Data SHA-256</dt><dd>db5edcc326fe8333dab206c00e13b83fc7e147057b1682c69e17465fb8341315</dd>
+    <dt>Withheld file names</dt><dd>2 file names are withheld because they carry internal labels. Every listed file&#x27;s SHA-256 fingerprint is published in papers.jsonl, and the list fingerprint is computed over the public list as shown.</dd>
+    <dt>Code SHA-256</dt><dd>dd65913ee8b7f67d093f0aa4f63d98bb97fbe19a0916a301c0408bd71f0b0f9b</dd>
+    <dt>Machine index</dt><dd><a href="../papers.jsonl">../papers.jsonl</a></dd>
+  </dl>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="jqf-lockup" href="../about.html">
+        <img src="../assets/mark-ink.png" width="24" height="21" alt="">
+        <span class="jqf-wordmark">JQ Freeman</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://jqfreemanlabs.pplx.app">JQ Freeman Labs</a>
+        <a href="https://thoughtfulsavages.github.io/jq-freeman-autopilot/">Research journal</a>
+        <a href="../standard.html">Standard</a>
+        <a href="../atom.xml">Atom feed</a>
+        <a href="../papers.jsonl">papers.jsonl</a>
+        <a href="../assets/font-licenses.txt">Font licenses</a>
+      </div>
+    </div>
+    <p class="footer-note">El Gallo is published by JQ Freeman Labs (including Richmond Towers). Independent research only; not investment advice.</p>
+  </div>
+</footer>
+</body>
+</html>

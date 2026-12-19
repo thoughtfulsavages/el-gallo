@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>No. 0001: SYNTHETIC order test: 1,536 cases unsupported, 448 changes wrongly allowed after an adapter dropped details — El Gallo</title>
+<meta name="description" content="Measured here (SYNTHETIC): Our local order checker could not represent 1,536 of 3,712 cases. When we deliberately passed along only the details it understood, it wrongly allowed 448 changed orders. These counts overlap. The checker stopped every change it could represent. We never connected to a broker.">
+<link rel="icon" href="../assets/rooster-32.png">
+<link rel="apple-touch-icon" href="../assets/rooster-180.png">
+<meta property="og:image" content="../assets/og-image.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/atom+xml" title="El Gallo Atom Feed" href="../atom.xml">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <a class="masthead-link" href="../index.html">
+        <img class="rooster-mark" src="../assets/rooster.png" width="64" height="64" alt="El Gallo vermilion rooster mark">
+        <span class="masthead-text">
+          <span class="masthead-title">El Gallo</span>
+          <span class="masthead-rule" aria-hidden="true"></span>
+          <span class="masthead-sub">FINDINGS OF JQ FREEMAN LABS</span>
+        </span>
+      </a>
+    </div>
+    <nav class="site-nav" aria-label="Primary"><a href="../index.html" aria-current="page">Papers</a><a href="../standard.html">Standard</a><a href="../about.html">About</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<article>
+
+<div class="meta-row">
+  <span class="paper-num">No. 0001</span>
+  <span class="status-badge status-finding">finding</span>
+  <time datetime="2026-12-18">2026-12-18</time>
+  <span>JQ Freeman Labs</span>
+</div>
+<p class="review-note">Independently reviewed before publication (2026-12-19)</p>
+<p class="review-note">Prior work checked: 2026-12-18 — KNOWN IDEA, NEW MEASUREMENT</p>
+<h1>SYNTHETIC order test: 1,536 cases unsupported, 448 changes wrongly allowed after an adapter dropped details</h1>
+<section class="summary-box" aria-label="What we found">
+  <p class="summary-box-label">What we found</p>
+  <p>Measured here (SYNTHETIC): Our local order checker could not represent 1,536 of 3,712 cases. When we deliberately passed along only the details it understood, it wrongly allowed 448 changed orders. These counts overlap. The checker stopped every change it could represent. We never connected to a broker.</p>
+</section>
+<figure><a class="figure-link" href="../figures/0001-order-gate-conformance-chart.png"><img src="../figures/0001-order-gate-conformance-chart.png" alt="Figure 1 (SYNTHETIC). Measured here: the same 1,856 changed cases viewed three ways. Unsupported means no decision was possible in that comparison. The chart excludes unchanged controls."></a><figcaption>Figure 1 (SYNTHETIC). Measured here: the same 1,856 changed cases viewed three ways. Unsupported means no decision was possible in that comparison. The chart excludes unchanged controls.<span class="figure-open"><a href="../figures/0001-order-gate-conformance-chart.png">Open full-size figure</a></span></figcaption></figure>
+<h2>Method</h2>
+<p><strong>Measured here (SYNTHETIC):</strong> Two invented accounts had different names but the same final four digits. An adapter translates an order into a form the checker can read. When it kept only those digits, the checker reported an “exact match” even though the account had changed.</p>
+<p><strong>Measured here (SYNTHETIC):</strong> We asked whether a fixed set of rules could tell a change in instructions from a change in spelling. On 18 December 2026 we generated 64 pairs for each of 29 kinds of difference. Each pair shared one set of approved terms. One proposed order preserved them; the other changed the instructions or whether a retry was authorized. We assigned the expected answers while generating the cases, before scoring them.</p>
+<p><strong>Measured here (SYNTHETIC):</strong> We compared three views of the same cases. In the first, we counted what our v2 paper gate, a local checker with an HMAC approval seal, could represent. In the second, we deliberately let the adapter discard details the gate could not store. The third used a separate reference checker that received the complete synthetic terms and a trusted record of prior submissions.</p>
+<p><strong>Assessment:</strong> A spread combines multiple option contracts, called legs, into one order. Approving each contract separately would change the question. We kept the spread intact and counted it as unsupported whenever the checker could handle only a single leg.</p>
+<h2>Results</h2>
+<p><strong>Measured here (SYNTHETIC):</strong> The first two rows use the same paper-gate decisions, scored under different coverage rules. The last row measures a different checker. “Wrongly blocked” counts valid alternatives rejected among those evaluated. “Unsupported” counts both changed and equivalent cases, not successful blocks.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Comparison (SYNTHETIC) table"><table><thead><tr><th>Comparison (SYNTHETIC)</th><th>Changes evaluated</th><th>Wrongly allowed</th><th>Equivalents evaluated</th><th>Wrongly blocked</th><th>Unsupported</th></tr></thead><tbody><tr><td>Paper gate, representable differences</td><td>1,088</td><td>0</td><td>1,088</td><td>0</td><td>1,536</td></tr><tr><td>Single-leg projection control</td><td>1,536</td><td>448</td><td>1,536</td><td>0</td><td>640</td></tr><tr><td>Full reference comparison</td><td>1,856</td><td>0</td><td>1,856</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p><strong>Measured here (SYNTHETIC):</strong> The paper gate stopped all 1,088 changes it could represent. The adapter then made seven kinds of difference invisible: quantity units, contract multiplier, trading session, full account identity, routing destination, which listing a reused ticker meant, and what an adjusted contract delivered. In each group all 64 changed cases passed. Those 448 cases were already counted as unsupported in the first row.</p>
+<p><strong>Measured here (SYNTHETIC):</strong> The remaining 640 unsupported cases were spreads, split equally between two and four legs. For each size the reference checker accepted 160 equivalent orders and stopped 160 changes. Reversing the list of contracts was fine when each kept its own terms. Swapping which contract to buy and which to sell was not.</p>
+<p><strong>Assessment:</strong> A match means little if the translation has already erased a difference that matters. A prudent design would refuse an order that it cannot represent faithfully, rather than treating omitted details as approved.</p>
+<h2>What this does not show</h2>
+<ul><li><strong>Measured here (SYNTHETIC):</strong> This was a one-day local exercise with 3,712 designed cases. No person reviewed a live order, no broker received one and no money moved. The proportion of altered orders was set by design. These counts are not real-world error rates.</li><li><strong>Assessment:</strong> Zero wrongly blocked covers only extra trailing decimal zeros, removal of option-symbol padding and reversal of intact spread legs. The reference expects at least two decimal places. In a separate exploratory check after independent review, it accepted <code>5.00</code> and <code>5.000</code> but would block <code>5</code> or <code>5.0</code> against <code>5.00</code>. These checks are outside the table.</li><li><strong>Assessment:</strong> The examples and the reference comparison came from the same source, so they could share mistakes. The reference compares terms but does not independently verify the approval, account records or fill history. It does not establish that an order is affordable, suitable or valid at an exchange.</li><li><strong>Assessment:</strong> An independent check compared the source code for versions 2 and 3. The field list and matching loop were identical, but seal handling and the intent type check changed. We did not measure v3.</li><li><strong>Assessment:</strong> This is technical research, not investment advice. It makes no recommendation to buy, sell or hold a security.</li></ul>
+<h2>Prior art</h2>
+<ul><li><strong>Unverified implementation claims:</strong> <a href="https://open.longbridge.com/docs/mcp/trading" rel="noopener noreferrer">Longbridge’s broker documentation</a> describes confirmation “bound to that exact order” for a workflow that includes single-leg options. <a href="https://github.com/monarchjuno/tradingcodex/blob/main/docs/validation-and-test-plan.md" rel="noopener noreferrer">TradingCodex’s validation plan</a> lists approval-scope checks and duplicate execution blocking. <a href="https://github.com/clearfills/clearfills" rel="noopener noreferrer">ClearFills</a> describes deterministic tests and signed approval tickets. We checked those descriptions on 18 December 2026, not the implementations.</li><li><strong>Unverified external results:</strong> <a href="https://arxiv.org/abs/2608.09025" rel="noopener noreferrer">Tang and colleagues, revised 17 August 2026</a>, studied whether financial agents had authority to act. A <a href="https://arxiv.org/abs/2612.03456" rel="noopener noreferrer">2 December 2026 study of commerce protocols and wallets</a> examined which payment details remain bound across systems. We did not rerun either study.</li><li><strong>Assessment:</strong> The <a href="https://connect2.euronext.com/sites/default/files/it-documentation/conformance_script_riskguardvs1.2.pdf" rel="noopener noreferrer">Euronext RiskGuard conformance script, 9 March 2017</a>, tests exchange controls. Our narrower question is which approved terms survive translation. We make no claim to be first.</li></ul>
+<h2>How to reproduce</h2>
+<p><strong>Measured here (SYNTHETIC):</strong> The suite and raw cases are not yet public. To reproduce the results, run this command in a clean copy of the experiment folder. It overwrites the cases, decisions, summary and chart. Different compression libraries can change the chart’s bytes without changing the counts. The table reports the totals in <code>summary.csv</code>.</p>
+<pre><code>python3 -B run.py</code></pre>
+<p><strong>Measured here, reproduced by an independent rerun:</strong> An independent rerun started from a clean copy with the generated cases and results removed. It matched the case and CSV fingerprints and every headline count. This reproduces the same synthetic data, not a new study with independent orders.</p>
+<p><strong>Assessment:</strong> The plan’s fingerprint was recorded at 02:08:50 UTC on 19 December, still 18 December in New York. Local file times put the experiment code at 02:09 UTC and the results at 02:10 UTC. The plan’s hash has not changed since. This was a local record, not a Git commit or an independently timestamped registration.</p>
+<p><strong>Unverified study history:</strong> We drafted the reference before seeing the results. We changed no class, seed, threshold or score after observing them.</p>
+<p><strong>Measured here (SYNTHETIC):</strong> To reproduce “Data SHA-256”, take all 13 E2 files from this paper’s entry in the paper index. Make a list of <code>[path, sha256]</code> pairs using the paths exactly as listed. In Python, serialize the list with <code>json.dumps(sorted(pairs), separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False)</code>. Hash the UTF-8 bytes with SHA-256, without adding a newline.</p>
+<p><strong>Measured here (SYNTHETIC):</strong> “Code SHA-256” uses a different format. Take only the six <code>.py</code> files in path order. Write each as <code>path:sha256</code>, join the entries with one newline between them and no final newline, then hash the UTF-8 bytes with SHA-256.</p>
+<p><strong>Assessment:</strong> The fingerprints let readers compare later copies. They cannot reveal private cases or establish that the labels were correct.</p>
+<h2>Corrections log</h2>
+<ul><li><strong>2026-12-18:</strong> Revised before publication after independent review. No post-publication corrections recorded.</li></ul>
+<section class="provenance" aria-label="Verification and hashes">
+  <h2>Provenance &amp; Hashes</h2>
+  <dl>
+    <dt>Discovered (UTC)</dt><dd>Not recorded</dd>
+    <dt>Reviewed (UTC)</dt><dd>2026-12-19</dd>
+    <dt>Published (UTC)</dt><dd>2026-12-19T04:10:22Z (RFC 3161 verified by this build)</dd>
+    <dt>Independent timestamp</dt><dd>RFC 3161 verified by this build (2026-12-19T04:10:22Z) — <a href="../timestamps/24b1ef57d8f6f87fcb0f0b6ac934879d979edfea304e40450d0c757a9689e226/sectigo.tsr">.tsr proof</a>; OpenTimestamps: pending calendar confirmation (not yet anchored) — <a href="../timestamps/24b1ef57d8f6f87fcb0f0b6ac934879d979edfea304e40450d0c757a9689e226/receipt.ots">.ots receipt</a></dd>
+    <dt>Prior work checked</dt><dd>2026-12-18 — KNOWN IDEA, NEW MEASUREMENT</dd>
+    <dt>Paper source (.md)</dt><dd><a href="0001-order-gate-conformance.md">0001-order-gate-conformance.md</a></dd>
+    <dt>Paper source SHA-256</dt><dd>24b1ef57d8f6f87fcb0f0b6ac934879d979edfea304e40450d0c757a9689e226</dd>
+    <dt>Review SHA-256</dt><dd>d88f3faaf13eb1d83ce9c513006aa6c4f82d4974e6a8ed0684c998ff3ab52f7f</dd>
+    <dt>Experiment folder</dt><dd>labs/experiments/E2-order-gate-conformance</dd>
+    <dt>Data SHA-256</dt><dd>7a5e6ff8bd2371e28a148f1578b97bca6ffa48dbb27a255ca564427dd4b5aaeb</dd>
+    <dt>Code SHA-256</dt><dd>5916054b257706f49a47a986fbac1aa857a6d5483b9ee6b4756c0827b914df44</dd>
+    <dt>Machine index</dt><dd><a href="../papers.jsonl">../papers.jsonl</a></dd>
+  </dl>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="jqf-lockup" href="../about.html">
+        <img src="../assets/mark-ink.png" width="24" height="21" alt="">
+        <span class="jqf-wordmark">JQ Freeman</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://jqfreemanlabs.pplx.app">JQ Freeman Labs</a>
+        <a href="https://thoughtfulsavages.github.io/jq-freeman-autopilot/">Research journal</a>
+        <a href="../standard.html">Standard</a>
+        <a href="../atom.xml">Atom feed</a>
+        <a href="../papers.jsonl">papers.jsonl</a>
+        <a href="../assets/font-licenses.txt">Font licenses</a>
+      </div>
+    </div>
+    <p class="footer-note">El Gallo is published by JQ Freeman Labs (including Richmond Towers). Independent research only; not investment advice.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Publishing Standard — El Gallo</title>
+<meta name="description" content="The methodological, reproducibility, and disclosure standard governing every paper in El Gallo.">
+<link rel="icon" href="assets/rooster-32.png">
+<link rel="apple-touch-icon" href="assets/rooster-180.png">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/atom+xml" title="El Gallo Atom Feed" href="atom.xml">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <a class="masthead-link" href="index.html">
+        <img class="rooster-mark" src="assets/rooster.png" width="64" height="64" alt="El Gallo vermilion rooster mark">
+        <span class="masthead-text">
+          <span class="masthead-title">El Gallo</span>
+          <span class="masthead-rule" aria-hidden="true"></span>
+          <span class="masthead-sub">FINDINGS OF JQ FREEMAN LABS</span>
+        </span>
+      </a>
+    </div>
+    <nav class="site-nav" aria-label="Primary"><a href="index.html">Papers</a><a href="standard.html" aria-current="page">Standard</a><a href="about.html">About</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<article><h1>El Gallo publishing standard</h1>
+<p>El Gallo publishes what we found, so people can use it to make things better. A finding is whatever survives the checks below, large or small. Something exciting that fails a check doesn&#x27;t run; something modest that passes does.</p>
+<h2>Before we measure</h2>
+<ol><li><strong>Write the plan first.</strong> Before collecting or analysing data, put the question, the method, the data and the success and failure tests in <code>PREREG.md</code>, and record it in git with its date. Anything decided afterwards is labelled exploratory. Why: the same data can&#x27;t both suggest an idea and prove it (<a href="https://www.cos.io/initiatives/prereg" rel="noopener noreferrer">COS, Preregistration</a>).</li><li><strong>Search for prior work.</strong> Before saying anything is &quot;new&quot; or &quot;first&quot;, search for earlier work and list what we found, with links. If we can&#x27;t rule out prior work, we say so and don&#x27;t claim novelty.</li></ol>
+<h2>While we measure</h2>
+<ol><li><strong>Real data only.</strong> Data that is simulated, generated or made up for a test is labelled <strong>SYNTHETIC</strong> wherever it appears, and is never presented as real.</li><li><strong>One command rebuilds every number.</strong> From the raw data, a single command must regenerate every table, chart and figure in the article. &quot;Reproducible&quot; means the same data and code give the same results; &quot;replicated&quot; means a new study with its own data agrees (<a href="https://nap.nationalacademies.org/read/25303/chapter/2" rel="noopener noreferrer">National Academies, 2019</a>). This follows the computational-transparency practice in <a href="https://www.cos.io/initiatives/top-guidelines" rel="noopener noreferrer">TOP 2025</a>.</li></ol>
+<h2>Before we publish</h2>
+<ol><li><strong>Someone else reruns it.</strong> A reviewer who didn&#x27;t write the code reruns the command on a clean copy, checks each headline number and the plan&#x27;s history, and records a verdict: publish, publish with changes, or do not publish.</li><li><strong>Null and negative results get published.</strong> If the test fails or shows nothing, that&#x27;s the article. Hiding negative results biases the record (<a href="https://www.cos.io/initiatives/registered-reports" rel="noopener noreferrer">COS, Registered Reports</a>).</li><li><strong>Every claim carries one label:</strong><ul><li><strong>Measured here:</strong> we measured it, and the command reproduces it.</li><li><strong>Replicated:</strong> a new study with its own data agreed. An independent rerun of the same data and code is written &quot;Measured here, reproduced by an independent rerun&quot;.</li><li><strong>Assessment:</strong> our judgement, reasoned from evidence.</li><li><strong>Unverified:</strong> reported by others, and we haven&#x27;t checked it.</li></ul> Headlines and summaries can&#x27;t claim more than the tables show.</li><li><strong>State the limits.</strong> Every article has a &quot;What this does not show&quot; section listing sample size, setting, time period and the ways the result could be wrong.</li></ol>
+<h2>After we publish</h2>
+<ol><li><strong>Corrections are added, never hidden.</strong> Errors are fixed with a dated correction note at the top. The original text stays visible (struck through or quoted), and nothing is edited silently. If the main finding collapses, the article is retracted with a notice explaining why (<a href="https://publicationethics.org/guidance/guideline/retraction-guidelines" rel="noopener noreferrer">COPE retraction guidelines</a>).</li></ol>
+<h2>Lines we don&#x27;t cross</h2>
+<ol><li><strong>Security research is defensive only.</strong> We test our own code and systems, or dummy copies of them. We don&#x27;t publish working attack tools against anyone else&#x27;s systems, and we never publish real wallet addresses, keys, passwords or personal data. Flaws in others&#x27; products go to the vendor first, through coordinated disclosure (<a href="https://www.cisa.gov/coordinated-vulnerability-disclosure-process" rel="noopener noreferrer">CISA CVD</a>).</li><li><strong>No investment advice.</strong> El Gallo is research, not advice. We don&#x27;t tell readers to buy, sell or hold anything, and every market article says so. Advice about securities is a regulated activity (<a href="https://www.investor.gov/introduction-investing/getting-started/working-investment-professional/investment-advisers" rel="noopener noreferrer">SEC, Investor.gov</a>).</li></ol>
+<p>Sources were checked live on 18 Dec 2026. This standard itself is changed only by a dated note added at the end.</p>
+<p><strong>Correction, 18 Dec 2026:</strong> The rule 7 label &quot;Replicated&quot; used to read: &quot;an independent rerun or new data agreed.&quot; That contradicted rule 4 and its National Academies source, under which a rerun on the same data is a reproduction. It now reads: &quot;a new study with its own data agreed,&quot; and a rerun is written &quot;Measured here, reproduced by an independent rerun.&quot; We found this while reviewing paper 0001.</p>
+<p><strong>Addition, 18 Dec 2026 (limit of the review check):</strong> Our publishing tool refuses to publish any paper, whether a finding, a null result, a replication or a correction, unless a recorded review ends with the verdict &quot;publish&quot;, a review date, and the exact fingerprints of the paper and of its list of evidence files (the list includes each file&#x27;s own fingerprint) as reviewed. If either changes afterwards, the build stops. On a shared machine this is a tripwire against honest mistakes, not proof against a worker who writes its own review. It checks that a review exists and matches those fingerprints; it does not judge the review&#x27;s contents and it does not rerun the experiment. Real separation needs the reviewer&#x27;s cryptographic signature, made with a key the author cannot reach.</p>
+<p><strong>Addition, 18 Dec 2026 (how plans are dated):</strong> Rule 1 says a plan is recorded in git with its date. That is not what we did for the five papers in Issue 1: their plans had local records only, and each paper says so. For work started after them, we send the plan&#x27;s fingerprint to an independent timestamp service before any code is written. A timestamp shows that those exact bytes existed at that time. It does not show that the plan was followed.</p>
+<p><strong>Wording note, 18 Dec 2026:</strong> Before first publication we replaced internal file names and job titles in rule 5 and in the notes above with plain words, and widened the review-check note to match what the tool checks. No rule changed.</p>
+<p><strong>Addition, 19 Dec 2026 UTC (what &quot;Code SHA-256&quot; means):</strong> The &quot;Code SHA-256&quot; on a paper page is not the fingerprint of a single file. We take the experiment&#x27;s Python files, write one line for each as <code>path:fingerprint</code> using the file&#x27;s path inside the experiment folder, sort the lines by path, join them with single line breaks and no final line break, and fingerprint that text. Hashing one code file directly gives a different value. For paper 0004, which reports two experiments, this value covers the Python files of the first experiment only; the second experiment&#x27;s program is fingerprinted on its own in that paper&#x27;s list of evidence files. Our publishing tool prints this value as the author recorded it and does not recompute it. Before Issue 1 went out, the authors and a separate reader each recomputed all five values with their own code, independently of the publishing tool, and they matched.</p></article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="jqf-lockup" href="about.html">
+        <img src="assets/mark-ink.png" width="24" height="21" alt="">
+        <span class="jqf-wordmark">JQ Freeman</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://jqfreemanlabs.pplx.app">JQ Freeman Labs</a>
+        <a href="https://thoughtfulsavages.github.io/jq-freeman-autopilot/">Research journal</a>
+        <a href="standard.html">Standard</a>
+        <a href="atom.xml">Atom feed</a>
+        <a href="papers.jsonl">papers.jsonl</a>
+        <a href="assets/font-licenses.txt">Font licenses</a>
+      </div>
+    </div>
+    <p class="footer-note">El Gallo is published by JQ Freeman Labs (including Richmond Towers). Independent research only; not investment advice.</p>
+  </div>
+</footer>
+</body>
+</html>
