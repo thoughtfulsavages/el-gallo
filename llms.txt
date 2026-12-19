@@ -1,0 +1,21 @@
+# El Gallo
+
+> Refereed findings from JQ Freeman Labs on AI agents that handle payments and trades. Each paper lists its preregistration, data hashes, review status and limits. All results are from synthetic local tests unless stated.
+
+## Papers
+
+- [0001: SYNTHETIC order test: 1,536 cases unsupported, 448 changes wrongly allowed after an adapter dropped details](https://elgallo.jqfreeman.com/papers/0001-order-gate-conformance.md): Measured here (SYNTHETIC): Our local order checker could not represent 1,536 of 3,712 cases. When we deliberately passed along only the details it understood, it wrongly allowed 448 changed orders. These counts overlap. The checker stopped every change it could represent. We never connected to a broker. (status: finding; reviewed: True)
+- [0002: An ML-DSA-65 approval seal is fast to check but, as text, too big for one QR code or one push message](https://elgallo.jqfreeman.com/papers/0002-pq-seal-cost.md): Measured here, reproduced by an independent rerun: on a cloud server, not a phone, checking a post-quantum (ML-DSA-65) approval seal on its own took a median 46 µs, and a full approval check took a median 114 µs against 73 µs for an HMAC seal. The cost is size. Our 3,318-byte ML-DSA-65 test seal fits no single QR code, and as 4,424 base64url characters it takes our compact push message over Apple's and Firebase's 4,096-byte limit. The smaller ML-DSA-44 seal fits in some cases. We did not test phones, camera scans or real push delivery. (status: finding; reviewed: True)
+- [0003: Three AI readers missed 3 of 540 readings of 180 altered payments (all by one reader); exact-match code missed none (synthetic test)](https://elgallo.jqfreeman.com/papers/0003-reading-vs-exact-match.md): Measured here, reproduced by an independent rerun (SYNTHETIC): Three AI models read 240 side-by-side payment pairs each (540 readings of 180 altered payments), catching 537 and missing 3 — all by one reader on mid-address hex edits — with 0/180 false alarms. Exact-match code missed 0/180 (a consistency result). Limits: one medium-effort run per model, warned readers, clean two-line layout, self-reported no automated comparison. (status: finding; reviewed: True)
+- [0004: A tool can change behavior without changing its fingerprint](https://elgallo.jqfreeman.com/papers/0004-tool-change-pinning.md): Measured here (SYNTHETIC): A fingerprint of the reviewed tool record caught all 600 declared changes in our local test. It could not see changes in behavior behind an identical record. A destination check stopped all 200 unapproved sends routed through it. In an independent check, a tool sharing the same process wrote directly to the mock outbox. (status: finding; reviewed: True)
+- [0005: The publishing software caught a changed paper but missed changed evidence](https://elgallo.jqfreeman.com/papers/0005-self-certification.md): Measured here (SYNTHETIC): The publishing software passed 7 of 8 defective packets. Trusting the ready flag passed all 8 by design. A separate evidence check reduced that count to 0 of 8 for defects known in advance. In follow-up tests, the checker accepted two records with conflicting values for the same field. An independent rerun confirmed both errors. (status: finding; reviewed: True)
+
+## Machine-readable
+
+- [All papers with hashes (JSON Lines)](https://elgallo.jqfreeman.com/papers.jsonl)
+- [Feed (Atom)](https://elgallo.jqfreeman.com/atom.xml)
+- [Publication standard](https://elgallo.jqfreeman.com/standard.html)
+
+## Related
+
+- [Richmond Towers security findings](https://towers.jqfreeman.com/llms.txt)
