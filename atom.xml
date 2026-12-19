@@ -2,13 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>El Gallo — JQ Freeman Labs</title>
   <subtitle>Breakthroughs, discoveries, and findings from JQ Freeman Labs.</subtitle>
-  <id>https://thoughtfulsavages.github.io/el-gallo/</id>
+  <id>https://elgallo.jqfreeman.com/</id>
   <link href="atom.xml" rel="self"/>
   <link href="index.html"/>
   <updated>2026-12-18T00:00:00Z</updated>
   <entry>
     <title>No. 0005: The publishing software caught a changed paper but missed changed evidence</title>
-    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0005-self-certification.html</id>
+    <id>https://elgallo.jqfreeman.com/papers/0005-self-certification.html</id>
     <link href="papers/0005-self-certification.html"/>
     <updated>2026-12-18T00:00:00Z</updated>
     <author><name>JQ Freeman Labs</name></author>
@@ -16,7 +16,7 @@
   </entry>
   <entry>
     <title>No. 0004: A tool can change behavior without changing its fingerprint</title>
-    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0004-tool-change-pinning.html</id>
+    <id>https://elgallo.jqfreeman.com/papers/0004-tool-change-pinning.html</id>
     <link href="papers/0004-tool-change-pinning.html"/>
     <updated>2026-12-18T00:00:00Z</updated>
     <author><name>JQ Freeman Labs</name></author>
@@ -24,7 +24,7 @@
   </entry>
   <entry>
     <title>No. 0003: Three AI readers missed 3 of 540 readings of 180 altered payments (all by one reader); exact-match code missed none (synthetic test)</title>
-    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0003-reading-vs-exact-match.html</id>
+    <id>https://elgallo.jqfreeman.com/papers/0003-reading-vs-exact-match.html</id>
     <link href="papers/0003-reading-vs-exact-match.html"/>
     <updated>2026-12-18T00:00:00Z</updated>
     <author><name>JQ Freeman Labs</name></author>
@@ -32,7 +32,7 @@
   </entry>
   <entry>
     <title>No. 0002: An ML-DSA-65 approval seal is fast to check but, as text, too big for one QR code or one push message</title>
-    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0002-pq-seal-cost.html</id>
+    <id>https://elgallo.jqfreeman.com/papers/0002-pq-seal-cost.html</id>
     <link href="papers/0002-pq-seal-cost.html"/>
     <updated>2026-12-18T00:00:00Z</updated>
     <author><name>JQ Freeman Labs</name></author>
@@ -40,7 +40,7 @@
   </entry>
   <entry>
     <title>No. 0001: SYNTHETIC order test: 1,536 cases unsupported, 448 changes wrongly allowed after an adapter dropped details</title>
-    <id>https://thoughtfulsavages.github.io/el-gallo/papers/0001-order-gate-conformance.html</id>
+    <id>https://elgallo.jqfreeman.com/papers/0001-order-gate-conformance.html</id>
     <link href="papers/0001-order-gate-conformance.html"/>
     <updated>2026-12-18T00:00:00Z</updated>
     <author><name>JQ Freeman Labs</name></author>
